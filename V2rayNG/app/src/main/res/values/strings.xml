@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
+    <string name="app_name" translatable="false">光链 LuxLink</string>
     <string name="app_widget_name">Switch</string>
     <string name="app_tile_name">Switch</string>
     <string name="app_tile_first_use">Add a profile in the app before using this feature.</string>
@@ -14,7 +14,7 @@
     <string name="pull_down_to_refresh">Please pull down to refresh!</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_service">v2rayNG service</string>
+    <string name="notification_channel_service">LuxLink service</string>
     <string name="notification_channel_subscription_updates">Subscription updates</string>
     <string name="notification_channel_connection_checks">Connection checks</string>
     <string name="notification_action_stop_v2ray">Stop</string>
@@ -320,6 +320,9 @@
     <string name="title_oss_license">Open-source licenses</string>
     <string name="title_translators">Translators</string>
     <string name="title_tg_channel">Telegram channel</string>
+    <string name="title_wechat_support">WeChat support liuxn-mac</string>
+    <string name="toast_wechat_copied">WeChat ID liuxn-mac copied. Open WeChat and search to add.</string>
+    <string name="title_upstream_credit">Based on the open-source v2rayNG project</string>
 
     <string name="title_pref_promotion">Promotion</string>
 

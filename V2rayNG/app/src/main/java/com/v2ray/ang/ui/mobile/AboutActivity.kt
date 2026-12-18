@@ -15,6 +15,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -83,6 +86,28 @@ fun AboutScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
         ) {
+            Button(
+                onClick = {
+                    val clipboard =
+                        context.getSystemService(android.content.ClipboardManager::class.java)
+                    clipboard?.setPrimaryClip(
+                        android.content.ClipData.newPlainText("wechat", "liuxn-mac")
+                    )
+                    android.widget.Toast.makeText(
+                        context, R.string.toast_wechat_copied,
+                        android.widget.Toast.LENGTH_LONG
+                    ).show()
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF07C160),
+                    contentColor = Color.White
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
+            ) {
+                Text(stringResource(R.string.title_wechat_support))
+            }
             SettingsMenuItem(
                 icon = painterResource(R.drawable.ic_source_code_24dp),
                 title = stringResource(R.string.title_source_code),
@@ -104,9 +129,13 @@ fun AboutScreen(
                 onClick = { viewModel.openIssuesUrl(context) }
             )
             SettingsMenuItem(
-                icon = painterResource(R.drawable.ic_telegram_24dp),
-                title = stringResource(R.string.title_tg_channel),
-                onClick = { viewModel.openTelegramChannelUrl(context) }
+                icon = painterResource(R.drawable.ic_about_24dp),
+                title = stringResource(R.string.title_upstream_credit),
+                onClick = {
+                    com.v2ray.ang.util.Utils.openUri(
+                        context, com.v2ray.ang.AppConfig.UPSTREAM_URL
+                    )
+                }
             )
             SettingsMenuItem(
                 icon = painterResource(R.drawable.ic_privacy_24dp),

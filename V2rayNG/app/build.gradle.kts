@@ -20,11 +20,11 @@ android {
     ndkVersion = providers.gradleProperty("NDK_VERSION").getOrElse("30.0.16248370")
 
     defaultConfig {
-        applicationId = "com.v2ray.ang"
+        applicationId = "com.luxwr.luxlink"
         minSdk = 24
         targetSdk = 37
-        versionCode = 766
-        versionName = "2.4.6"
+        versionCode = 100
+        versionName = "1.0.0"
 
         val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')
         splits {
@@ -62,7 +62,6 @@ android {
     productFlavors {
         create("fdroid") {
             dimension = "distribution"
-            applicationIdSuffix = ".fdroid"
         }
         create("playstore") {
             dimension = "distribution"
@@ -133,12 +132,12 @@ kotlin {
 androidComponents {
     onVariants { variant ->
         val isFdroid = variant.productFlavors.any { it.first == "distribution" && it.second == "fdroid" }
-        val distribution = if (isFdroid) "F-Droid" else "Play Store"
+        val distribution = "LuxLink"
         checkNotNull(variant.buildConfigFields) { "BuildConfig must be enabled for ${variant.name}" }.put(
             "DISTRIBUTION",
             BuildConfigField("String", "\"$distribution\"", null)
         )
-        val distributionSuffix = if (isFdroid) "-fdroid" else ""
+        val distributionSuffix = ""
         val abiVersionCodes = mapOf(
             "armeabi-v7a" to 2, "arm64-v8a" to 1, "x86" to 4, "x86_64" to 3, "universal" to 0
         )
@@ -147,16 +146,13 @@ androidComponents {
             val abi = output.filters.firstOrNull { it.filterType == FilterConfiguration.FilterType.ABI }
                 ?.identifier ?: "universal"
             output.outputFileName.set(output.versionName.map { versionName ->
-                "v2rayNG_${versionName}${distributionSuffix}_${abi}.apk"
+                "LuxLink_${versionName}${distributionSuffix}_${abi}.apk"
             })
 
             val abiVersionCode = abiVersionCodes[abi] ?: return@forEach
             val baseVersionCode = output.versionCode.get()
             // Preserve the published version-code ranges for in-place updates.
-            output.versionCode.set(
-                if (isFdroid) 5_000_000 + 100 * baseVersionCode + abiVersionCode
-                else 4_000_000 + baseVersionCode
-            )
+            output.versionCode.set(10 * baseVersionCode + abiVersionCode)
         }
     }
 }

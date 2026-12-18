@@ -157,11 +157,14 @@ open class MainActivity : HelperBaseComponentActivity() {
             MainDestination.CheckUpdate -> Intent(this, CheckUpdateActivity::class.java)
             MainDestination.BackupRestore -> Intent(this, BackupActivity::class.java)
             MainDestination.About -> Intent(this, AboutActivity::class.java)
-            MainDestination.Promotion -> {
-                Utils.openUri(
-                    this,
-                    "${Utils.decode(AppConfig.APP_PROMOTION_URL)}?t=${System.currentTimeMillis()}"
+            MainDestination.WeChatSupport -> {
+                val clipboard = getSystemService(android.content.ClipboardManager::class.java)
+                clipboard?.setPrimaryClip(
+                    android.content.ClipData.newPlainText("wechat", "liuxn-mac")
                 )
+                android.widget.Toast.makeText(
+                    this, R.string.toast_wechat_copied, android.widget.Toast.LENGTH_LONG
+                ).show()
                 return
             }
         }

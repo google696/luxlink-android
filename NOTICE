@@ -1,0 +1,19 @@
+LuxLink for Android
+====================
+
+This application is a modified version of v2rayNG
+(https://github.com/2dust/v2rayNG), Copyright (c) the v2rayNG authors,
+licensed under the GNU General Public License v3.0 (see LICENSE).
+
+Modifications in this fork include rebranding to "光链 LuxLink"
+(application id com.luxwr.luxlink), a built-in WeChat support entry,
+update checks pointing to this repository, and release packaging.
+
+The Xray core is provided via AndroidLibXrayLite
+(https://github.com/2dust/AndroidLibXrayLite) and Xray-core
+(https://github.com/XTLS/Xray-core), each under its own license.
+The hev-socks5-tunnel component is included as a submodule under its
+own license.
+
+This fork is distributed under GPL-3.0; the complete corresponding
+source code is available in this repository.
